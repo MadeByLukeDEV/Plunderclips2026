@@ -35,6 +35,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  /** The old site's creator list. Old clip and streamer pages are answered in src/proxy.ts. */
+  async redirects() {
+    return [{ source: "/streamers", destination: "/creators", statusCode: 301 }];
+  },
   turbopack: {
     root: monorepoRoot,
     rules: {
