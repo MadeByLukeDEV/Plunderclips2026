@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@plunderclips/ui/components/button";
 import { PlatformIcon } from "@plunderclips/ui/components/platform-icon";
-import { clipSections, mainLinks } from "./nav-data";
+import { clipSections, legalLinks, mainLinks } from "./nav-data";
 import { Wordmark } from "./wordmark";
 
 const community = [...mainLinks, { href: "/submit", label: "Submit a clip" }];
@@ -87,6 +87,20 @@ export function SiteFooter() {
           </div>
 
           <div className="text-muted-foreground mt-10 grid gap-2 text-sm">
+            <nav aria-label="Legal">
+              <ul className="flex flex-wrap gap-x-6">
+                {legalLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="link-draw text-foreground inline-flex min-h-11 items-center"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <p>
               Artwork by{" "}
               <a

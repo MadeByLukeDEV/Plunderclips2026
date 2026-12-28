@@ -20,6 +20,8 @@ describe.skipIf(!url)("clip queries (Postgres)", async () => {
   // Random suffix: test files run in parallel and must never share a key prefix.
   const run = `test:${Date.now()}${Math.random().toString(36).slice(2, 8)}:`;
   const now = new Date("2026-11-12T12:00:00Z");
+  // Only this run's clips carry it: other test files publish newer "kraken" clips in parallel.
+  const ownTag = `tag-${run}`;
   const ids: Record<string, string> = {};
 
   async function insert(name: string, o: Partial<typeof schema.clip.$inferInsert> = {}) {
@@ -48,7 +50,7 @@ describe.skipIf(!url)("clip queries (Postgres)", async () => {
         approvedAt: new Date(now.getTime() - (i + 1) * 86_400_000),
         // Channels carry the run id: other test files add clips in parallel and must not outrank these.
         channel: name === "a" || name === "c" ? `same-${run}` : `other-${run}`,
-        tags: name === "b" ? ["kraken"] : name === "d" ? ["kraken", "pvp"] : [],
+        tags: name === "b" ? ["kraken", ownTag] : name === "d" ? ["kraken", "pvp", ownTag] : [],
       });
     await insert("f", { status: "pending" });
     await insert("g", { status: "rejected" });
@@ -118,7 +120,8 @@ describe.skipIf(!url)("clip queries (Postgres)", async () => {
     expect(related).not.toContain("a");
     expect(related).not.toContain("f");
     const b = (await q.getClip(ids.b!))!;
-    expect(mine(await q.relatedClips(b, 1))).toEqual(["d"]);
+    const byTag = { ...b, channel: null, tags: [ownTag] as unknown as typeof b.tags };
+    expect(mine(await q.relatedClips(byTag, 1))).toEqual(["d"]);
   });
 
   describe("sections", () => {

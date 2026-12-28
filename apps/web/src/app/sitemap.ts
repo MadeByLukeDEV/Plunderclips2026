@@ -35,6 +35,8 @@ async function entries(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     { url: siteUrl("/submit"), changeFrequency: "monthly", priority: 0.5 },
+    { url: siteUrl("/privacy"), changeFrequency: "yearly", priority: 0.1 },
+    { url: siteUrl("/terms"), changeFrequency: "yearly", priority: 0.1 },
     ...clips.map((c) => ({
       url: siteUrl(`/clip/${c.id}`),
       lastModified: c.updatedAt,

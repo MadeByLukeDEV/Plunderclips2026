@@ -22,3 +22,8 @@ export const mainLinks = [
   { href: "/crews", label: "Crews" },
   { href: "/looking-for-crew", label: "Find a crew" },
 ] as const;
+
+export const legalLinks = [
+  { href: "/privacy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms of use" },
+] as const;

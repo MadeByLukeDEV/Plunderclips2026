@@ -10,7 +10,8 @@ export default function NotFound() {
           Nothing on this stretch of water
         </h1>
         <p className="text-lead text-muted-foreground mt-4 max-w-[48ch]">
-          The clip may still be waiting for a mod, or the link has a typo in it.
+          The clip may still be waiting for a mod, the link may have a typo, or it points to our old
+          site.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button asChild size="lg">
