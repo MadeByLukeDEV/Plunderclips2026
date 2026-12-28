@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** Where members reach the site's operator, and the operator's imprint. Shown on both legal pages. */
-export const CONTACT_EMAIL = "hallo@aboutselphy.com";
+export const CONTACT_EMAIL = "hallo@plunderclips.com";
 export const IMPRINT_URL = "https://aboutselphy.com/en/imprint";
 
 /** Layout of /privacy and /terms: title, date and a readable column. */
