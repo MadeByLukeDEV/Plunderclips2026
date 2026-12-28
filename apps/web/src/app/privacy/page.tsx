@@ -79,6 +79,16 @@ export default function PrivacyPage() {
           For each session we also store your IP address and browser identification, so that
           sign-ins can be checked and ended. A session runs out after 30 days without a visit.
         </p>
+        <p>
+          We manage accounts with a dashboard run by Better Auth. When you sign in, link a platform
+          or change your account, it receives a record of that: your name, email address, account
+          ID, IP address, approximate location (city and country) and browser identification. Admins
+          can also view and manage accounts through it (
+          <LegalLink href="https://www.better-auth.com/legal/privacy">
+            Better Auth&apos;s privacy policy
+          </LegalLink>
+          ).
+        </p>
         <p>We also store what you do with your account:</p>
         <ul>
           <li>
